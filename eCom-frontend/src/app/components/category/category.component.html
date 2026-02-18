@@ -1,0 +1,97 @@
+<div class="container">
+  <div class="p-3 d-flex justify-content-between">
+    <h3>Manage Category!</h3>
+    <span
+      ><button
+        type="button"
+        class="btn btn-primary btn-outline m-1"
+        routerLink="/admin/add-category"
+      >
+        Add Category
+      </button></span
+    >
+  </div>
+
+  <table class="table table-striped table-hover table-dark">
+    <thead>
+      <tr>
+        <th scope="col">Id</th>
+        <th scope="col">Name</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let category of categoryList; let i = index">
+        <td>{{ category._id }}</td>
+        <td>{{ category.name }}</td>
+        <td>
+          <button
+            type="button"
+            class="btn btn-success btn-outline m-1"
+            [routerLink]="['/admin/add-category', category._id]"
+          >
+            Edit
+          </button>
+          <button
+            type="button"
+            class="btn btn-danger btn-outline m-1"
+            data-bs-toggle="modal"
+            data-bs-target="#exampleModal"
+            (click)="selectedCategoryId = category._id"
+          >
+            Delete
+          </button>
+        </td>
+      </tr>
+
+      <!-- Modal -->
+      <div
+        class="modal fade"
+        id="exampleModal"
+        tabindex="-1"
+        aria-labelledby="exampleModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5
+                class="modal-title"
+                id="exampleModalLabel"
+                style="color: black"
+              >
+                Confirmation Popup
+              </h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body" style="color: black">
+              ✅ Are you sure, do you want to delete this user?
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+                id="closeModalBtn"
+              >
+                No
+              </button>
+              <button
+                type="button"
+                class="btn btn-primary"
+                (click)="removeCategory(selectedCategoryId)"
+              >
+                Yes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </tbody>
+  </table>
+</div>
